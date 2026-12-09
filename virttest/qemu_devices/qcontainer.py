@@ -896,6 +896,7 @@ class DevContainer(object):
         4)  append into self.devices
         """
 
+        print("devcontainer insert")
         def clean(device, added_devices):
             """Remove all inserted devices (on failure)"""
             self.wash_the_device_out(device)
@@ -920,6 +921,7 @@ class DevContainer(object):
                 continue
             # 1
             buses = self.get_buses(parent_bus, True)
+            print(buses)
             if not buses:
                 err = "ParentBus(%s): No matching bus\n" % parent_bus
                 clean(device, added_devices)
@@ -996,7 +998,7 @@ class DevContainer(object):
         :return: tuple(monitor.cmd(), verify_hotplug output)
         """
         self.set_dirty()
-
+        print("NEW_LOG SIMPLE_HOTPLUG")
         if isinstance(device, qdevices.QDevice):
             if bus is None:
                 if self.is_pci_device(device["driver"]):
@@ -1009,10 +1011,12 @@ class DevContainer(object):
                             bus = _bus
                             break
             if bus is not None:
+                print("BUS prepare hotplug")
                 bus.prepare_hotplug(device)
 
         try:
             # Insert the device first to assign slot
+            print("pre-insert")
             qdev_out = self.insert(device)
             if not isinstance(qdev_out, list) or len(qdev_out) != 1:
                 raise NotImplementedError(
