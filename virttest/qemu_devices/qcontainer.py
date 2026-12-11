@@ -1011,7 +1011,7 @@ class DevContainer(object):
                             bus = _bus
                             break
             if bus is not None:
-                print("BUS prepare hotplug")
+                print(f"BUS prepare hotplug {type(bus)}")
                 bus.prepare_hotplug(device)
 
         try:

@@ -2688,6 +2688,7 @@ class QSparseBus(object):
         :return: list of added devices on success,
                  string indicating the failure on failure.
         """
+        print("Running insert")
         additional_devices = []
         if not self._check_bus(device):
             return "BusId"
